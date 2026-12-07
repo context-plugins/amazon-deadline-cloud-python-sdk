@@ -1,0 +1,23 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .queue_environment_summary import QueueEnvironmentSummary, QueueEnvironmentSummaryDict
+
+
+class ListQueueEnvironmentsResponse(SdkBaseModel):
+    environments: list[QueueEnvironmentSummary]
+    """The environments to include in the queue environments list."""
+
+    next_token: Optional[str] = Field(default=UNSET, alias="nextToken")
+    """If Deadline Cloud returns nextToken, then there are more results available. The value of nextToken is a unique
+    pagination token for each page. To retrieve the next page, call the operation again using the returned token. Keep
+    all other arguments unchanged. If no results remain, then nextToken is set to null. Each pagination token expires
+    after 24 hours. If you provide a token that isn't valid, then you receive an HTTP 400 ValidationException error."""
+
+
+class ListQueueEnvironmentsResponseDict(TypedDict):
+    environments: list[QueueEnvironmentSummaryDict]
+    next_token: NotRequired[str]
